@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Falhas de Segurança no Brasil</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#07111f;
+    color:#e2e8f0;
+    overflow-x:hidden;
+}
+
+/* LOADING */
+
+#loading{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#020617;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    z-index:9999;
+}
+
+.loader{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    border:5px solid #1e293b;
+    border-top:5px solid #38bdf8;
+    animation:spin 1s linear infinite;
+}
+
+#loading p{
+    margin-top:20px;
+    color:#38bdf8;
+    font-size:20px;
+}
+
+@keyframes spin{
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+/* MENU */
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    background:rgba(2,6,23,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid #1e293b;
+}
+
+nav{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    padding:20px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#94a3b8;
+    font-size:17px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#38bdf8;
+}
+
+/* TOPO */
+
+.topo{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:140px 20px 80px;
+}
+
+.topo-content{
+    max-width:900px;
+}
+
+.topo h1{
+    font-size:60px;
+    color:#38bdf8;
+    margin-bottom:20px;
+}
+
+.topo p{
+    font-size:21px;
+    line-height:1.8;
+    color:#cbd5e1;
+}
+
+/* SEÇÕES */
+
+.section{
+    width:100%;
+    padding:100px 20px;
+}
+
+.content{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:60px;
+    flex-wrap:wrap;
+}
+
+.content img{
+    width:450px;
+    max-width:100%;
+    border-radius:18px;
+    box-shadow:0 0 30px rgba(0,0,0,0.5);
+}
+
+.text{
+    max-width:550px;
+}
+
+.text h2{
+    color:#38bdf8;
+    font-size:38px;
+    margin-bottom:25px;
+}
+
+.text p{
+    font-size:18px;
+    line-height:1.9;
+    color:#cbd5e1;
+    margin-bottom:20px;
+}
+
+/* ANIMAÇÃO */
+
+.hidden{
+    opacity:0;
+    transform:translateY(60px);
+    transition:1s;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* BOTÃO TOPO */
+
+#topBtn{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:55px;
+    height:55px;
+    border:none;
+    border-radius:50%;
+    background:#38bdf8;
+    color:#07111f;
+    font-size:24px;
+    cursor:pointer;
+    display:none;
+    transition:.3s;
+    box-shadow:0 0 20px rgba(56,189,248,0.5);
+}
+
+#topBtn:hover{
+    transform:scale(1.1);
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:40px 20px;
+    border-top:1px solid #1e293b;
+    color:#94a3b8;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+    .topo h1{
+        font-size:42px;
+    }
+
+    .text h2{
+        font-size:30px;
+    }
+
+    .text p{
+        font-size:17px;
+    }
+
+    nav{
+        gap:20px;
+        flex-wrap:wrap;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+
+<div id="loading">
+    <div class="loader"></div>
+    <p>Carregando site...</p>
+</div>
+
+<!-- MENU -->
+
+<header>
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#falha1">Falha 1</a>
+        <a href="#falha2">Falha 2</a>
+        <a href="#falha3">Falha 3</a>
+    </nav>
+</header>
+
+<!-- TOPO -->
+
+<section class="topo" id="inicio">
+
+<div class="topo-content hidden">
+
+<h1 id="typing"></h1>
+
+<p>
+Projeto desenvolvido por <strong>Enzo</strong><br>
+IEMA Pleno de Bacabeira • Turma 20 Informática
+</p>
+
+</div>
+
+</section>
+
+<!-- FALHA 1 -->
+
+<section class="section" id="falha1">
+
+<div class="content hidden">
+
+<img src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?q=80&w=1200&auto=format&fit=crop">
+
+<div class="text">
+
+<h2>1. Vazamento de dados do Ministério da Saúde (2020)</h2>
+
+<p>
+Em 2020, o Brasil enfrentou um dos maiores casos de falha de segurança digital envolvendo o sistema do Ministério da Saúde. Dados pessoais de milhões de brasileiros ficaram expostos na internet após informações serem armazenadas de maneira inadequada em servidores online. Entre os dados vazados estavam CPF, endereço, telefone e até informações médicas relacionadas à pandemia.
+</p>
+
+<p>
+O problema chamou atenção porque os sistemas afetados eram utilizados para monitoramento da Covid-19, vacinação e atendimento hospitalar. Especialistas apontaram que a ausência de proteção adequada nos bancos de dados facilitou o acesso indevido às informações. O caso gerou preocupação sobre como órgãos públicos protegem os dados da população.
+</p>
+
+<p>
+Além do impacto na privacidade, o vazamento aumentou o risco de golpes virtuais e fraudes financeiras. Criminosos podem utilizar informações pessoais para criar contas falsas, aplicar golpes por mensagens ou até acessar serviços digitais em nome das vítimas. Muitos brasileiros passaram a desconfiar da segurança dos sistemas governamentais após o incidente.
+</p>
+
+<p>
+O episódio também reforçou a importância da Autoridade Nacional de Proteção de Dados e da aplicação da Lei Geral de Proteção de Dados. Empresas e órgãos públicos começaram a investir mais em proteção digital, autenticação e monitoramento de acessos para evitar novos vazamentos semelhantes.
+</p>
+
+</div>
+</div>
+</section>
+
+<!-- FALHA 2 -->
+
+<section class="section" id="falha2">
+
+<div class="content hidden">
+
+<div class="text">
+
+<h2>2. Ataque hacker ao Superior Tribunal de Justiça (2020)</h2>
+
+<p>
+O Superior Tribunal de Justiça sofreu um grande ataque hacker em 2020, causando instabilidade em diversos sistemas judiciais do país. O ataque utilizou um tipo de vírus conhecido como ransomware, que bloqueia arquivos e sistemas até que um pagamento seja realizado pelos criminosos.
+</p>
+
+<p>
+Durante vários dias, ministros e funcionários ficaram sem acesso aos processos digitais, afetando julgamentos e atividades importantes do tribunal. A situação mostrou como ataques virtuais podem comprometer serviços essenciais e prejudicar milhares de pessoas que dependem da Justiça brasileira.
+</p>
+
+<p>
+Especialistas afirmaram que criminosos exploraram vulnerabilidades de segurança para invadir os sistemas internos. Esse tipo de ataque costuma ocorrer quando softwares não recebem atualizações de segurança ou quando servidores possuem falhas de proteção. Após o incidente, diversos órgãos públicos passaram a revisar seus sistemas de defesa digital.
+</p>
+
+<p>
+O caso serviu de alerta para instituições públicas e privadas em todo o país. Investimentos em backup, criptografia e treinamento de funcionários se tornaram ainda mais importantes. Hoje, ataques cibernéticos são considerados uma das maiores ameaças para governos e empresas no mundo inteiro.
+</p>
+
+</div>
+
+<img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=1200&auto=format&fit=crop">
+
+</div>
+</section>
+
+<!-- FALHA 3 -->
+
+<section class="section" id="falha3">
+
+<div class="content hidden">
+
+<img src="https://images.unsplash.com/photo-1556155092-490a1ba16284?q=80&w=1200&auto=format&fit=crop">
+
+<div class="text">
+
+<h2>3. Vazamento de 223 milhões de CPFs no Brasil (2021)</h2>
+
+<p>
+Em 2021, um enorme vazamento de dados expôs informações de cerca de 223 milhões de CPFs de brasileiros. O caso foi considerado um dos maiores vazamentos da história do país, atingindo até pessoas falecidas. Entre os dados divulgados estavam nome completo, CPF, data de nascimento, renda e informações de veículos.
+</p>
+
+<p>
+Os dados apareceram em fóruns clandestinos na internet e rapidamente chamaram atenção de especialistas em segurança digital. O vazamento levantou dúvidas sobre a origem das informações e sobre como bancos de dados tão grandes conseguiram ser acessados por criminosos virtuais.
+</p>
+
+<p>
+O impacto foi enorme porque praticamente toda a população brasileira poderia ser afetada. Com dados pessoais em mãos, golpistas conseguem aplicar fraudes bancárias, criar contas falsas e realizar tentativas de invasão em aplicativos e redes sociais. Muitas pessoas passaram a reforçar senhas e ativar verificações em duas etapas após o caso.
+</p>
+
+<p>
+Depois do ocorrido, empresas e órgãos públicos aumentaram investimentos em proteção digital e monitoramento de dados. O episódio também incentivou debates sobre privacidade, responsabilidade das empresas e punições para quem não protege corretamente as informações dos usuários.
+</p>
+
+</div>
+</div>
+</section>
+
+<footer>
+Falhas de Segurança no Brasil • Projeto Escolar
+</footer>
+
+<button id="topBtn" onclick="topFunction()">↑</button>
+
+<script>
+
+/* LOADING */
+
+window.onload = function(){
+    document.getElementById("loading").style.display = "none";
+}
+
+/* DIGITAÇÃO */
+
+const text = "Falhas de Segurança no Brasil";
+let i = 0;
+
+function typing(){
+
+    if(i < text.length){
+
+        document.getElementById("typing").innerHTML += text.charAt(i);
+
+        i++;
+
+        setTimeout(typing,70);
+
+    }
+
+}
+
+typing();
+
+/* ANIMAÇÃO */
+
+const observer = new IntersectionObserver(entries => {
+
+entries.forEach(entry => {
+
+if(entry.isIntersecting){
+    entry.target.classList.add("show");
+}
+
+});
+
+});
+
+document.querySelectorAll('.hidden').forEach(el => {
+    observer.observe(el);
+});
+
+/* BOTÃO TOPO */
+
+window.onscroll = function(){
+
+const btn = document.getElementById("topBtn");
+
+if(document.documentElement.scrollTop > 300){
+    btn.style.display = "block";
+}else{
+    btn.style.display = "none";
+}
+
+}
+
+function topFunction(){
+
+window.scrollTo({
+    top:0,
+    behavior:"smooth"
+});
+
+}
+
+</script>
+
+</body>
+</html>
